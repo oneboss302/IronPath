@@ -15,10 +15,10 @@
     --line-strong: rgba(255,255,255,0.16);
     --text: #E4E9ED;
     --text-muted: #8A97A6;
-    --cyan: #35D0C4;
-    --cyan-dim: #1C6F68;
-    --amber: #E8A33E;
-    --amber-dim: #8C6226;
+    --cyan: #A3AEB8;
+    --cyan-dim: #4A5766;
+    --amber: #C69E68;
+    --amber-dim: #8A6A40;
     --display: 'IBM Plex Mono', monospace;
     --body: 'IBM Plex Sans', sans-serif;
     --mono: 'IBM Plex Mono', monospace;
@@ -103,7 +103,7 @@
     height: 76px;
   }
   .brand{ display:flex; align-items:center; gap: 12px; }
-  .brand-mark{ width: 28px; height: 28px; flex-shrink:0; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink:0; }
   .brand-word{
     font-family: var(--display); font-weight: 600; font-size: 16px;
     letter-spacing: 0.01em; color: var(--text);
@@ -127,7 +127,7 @@
     border: 1px solid var(--cyan);
     transition: background 0.2s ease, color 0.2s ease;
   }
-  .nav-cta:hover{ background: var(--cyan); color: #061412; }
+  .nav-cta:hover{ background: var(--cyan); color: #10161D; }
   .nav-toggle{ display:none; background:none; border:none; cursor:pointer; }
   @media (max-width: 860px){
     .nav-links{
@@ -162,12 +162,12 @@
   .hero-ctas{ margin-top: 38px; display:flex; gap: 18px; align-items:center; flex-wrap:wrap; }
   .btn-primary{
     font-family: var(--mono); font-size: 13px; letter-spacing: 0.03em;
-    background: var(--cyan); color: #061412;
+    background: var(--cyan); color: #10161D;
     padding: 15px 26px; border-radius: 2px; border: 1px solid var(--cyan);
     transition: background 0.2s ease, transform 0.15s ease;
     display:inline-block;
   }
-  .btn-primary:hover{ background: #45E2D5; border-color: #45E2D5; transform: translateY(-1px); }
+  .btn-primary:hover{ background: #C3CDD5; border-color: #C3CDD5; transform: translateY(-1px); }
   .btn-ghost{
     font-family: var(--mono); font-size: 13px; letter-spacing: 0.03em;
     color: var(--text); border-bottom: 1px solid var(--text-muted); padding-bottom: 3px;
@@ -290,11 +290,11 @@
   form.reach button{
     align-self: flex-start; margin-top: 6px;
     font-family: var(--mono); font-size: 13px; letter-spacing: 0.03em;
-    background: var(--amber); color: #23180A; border: 1px solid var(--amber);
+    background: var(--amber); color: #1D140A; border: 1px solid var(--amber);
     padding: 14px 26px; border-radius: 2px; cursor:pointer;
     transition: background 0.2s ease;
   }
-  form.reach button:hover{ background: #F2B860; border-color: #F2B860; }
+  form.reach button:hover{ background: #D8B383; border-color: #D8B383; }
   form.reach button:disabled{ opacity: 0.6; cursor: default; }
   .form-note{ font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
   @media (max-width: 800px){ .contact-grid{ grid-template-columns: 1fr; } }
@@ -324,12 +324,7 @@
 <header>
   <nav class="nav wrap">
     <a href="#top" class="brand">
-      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
-        <path d="M5 24 L14 15 L18 19 L27 8" stroke="#35D0C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="5" cy="24" r="2.5" fill="#35D0C4"/>
-        <circle cx="18" cy="19" r="2.5" fill="#35D0C4"/>
-        <circle cx="27" cy="8" r="3" fill="#E8A33E"/>
-      </svg>
+      <img src="assets/iron-path-icon.png" alt="Iron Path Strategy" class="brand-mark">
       <span class="brand-word">Iron Path <span>Strategy</span></span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
@@ -369,11 +364,11 @@
           <line x1="340" y1="0" x2="340" y2="500" stroke="rgba(255,255,255,0.05)"/>
           <line x1="460" y1="0" x2="460" y2="500" stroke="rgba(255,255,255,0.05)"/>
           <path d="M40 430 L 150 320 L 220 350 L 300 190 L 380 210 L 460 70" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none"/>
-          <path class="contour-path" d="M40 430 L 150 320 L 220 350 L 300 190 L 380 210 L 460 70" stroke="#35D0C4" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <g class="pulse-node"><circle cx="40" cy="430" r="4" fill="#35D0C4"/><circle cx="40" cy="430" r="9" stroke="#35D0C4" stroke-width="1" opacity="0.4"/></g>
-          <g class="pulse-node" style="animation-delay:0.4s"><circle cx="220" cy="350" r="4" fill="#35D0C4"/><circle cx="220" cy="350" r="9" stroke="#35D0C4" stroke-width="1" opacity="0.4"/></g>
-          <g class="pulse-node" style="animation-delay:0.8s"><circle cx="380" cy="210" r="4" fill="#35D0C4"/><circle cx="380" cy="210" r="9" stroke="#35D0C4" stroke-width="1" opacity="0.4"/></g>
-          <g class="pulse-node" style="animation-delay:1.2s"><circle cx="460" cy="70" r="5" fill="#E8A33E"/><circle cx="460" cy="70" r="11" stroke="#E8A33E" stroke-width="1" opacity="0.4"/></g>
+          <path class="contour-path" d="M40 430 L 150 320 L 220 350 L 300 190 L 380 210 L 460 70" stroke="#A3AEB8" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <g class="pulse-node"><circle cx="40" cy="430" r="4" fill="#A3AEB8"/><circle cx="40" cy="430" r="9" stroke="#A3AEB8" stroke-width="1" opacity="0.4"/></g>
+          <g class="pulse-node" style="animation-delay:0.4s"><circle cx="220" cy="350" r="4" fill="#A3AEB8"/><circle cx="220" cy="350" r="9" stroke="#A3AEB8" stroke-width="1" opacity="0.4"/></g>
+          <g class="pulse-node" style="animation-delay:0.8s"><circle cx="380" cy="210" r="4" fill="#A3AEB8"/><circle cx="380" cy="210" r="9" stroke="#A3AEB8" stroke-width="1" opacity="0.4"/></g>
+          <g class="pulse-node" style="animation-delay:1.2s"><circle cx="460" cy="70" r="5" fill="#C69E68"/><circle cx="460" cy="70" r="11" stroke="#C69E68" stroke-width="1" opacity="0.4"/></g>
           <text x="52" y="450" font-family="IBM Plex Mono, monospace" font-size="10" fill="rgba(228,233,237,0.5)">NODE-01</text>
           <text x="392" y="200" font-family="IBM Plex Mono, monospace" font-size="10" fill="rgba(232,163,62,0.7)">TARGET</text>
         </svg>
@@ -504,10 +499,10 @@
           <line x1="100" y1="0" x2="100" y2="500" stroke="rgba(255,255,255,0.05)"/>
           <line x1="220" y1="0" x2="220" y2="500" stroke="rgba(255,255,255,0.05)"/>
           <line x1="320" y1="0" x2="320" y2="500" stroke="rgba(255,255,255,0.05)"/>
-          <path d="M60 460 L 150 340 L 210 370 L 280 220 L 340 60" stroke="#35D0C4" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <circle cx="60" cy="460" r="4" fill="#35D0C4"/>
-          <circle cx="210" cy="370" r="4" fill="#35D0C4"/>
-          <circle cx="340" cy="60" r="5" fill="#E8A33E"/>
+          <path d="M60 460 L 150 340 L 210 370 L 280 220 L 340 60" stroke="#A3AEB8" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="60" cy="460" r="4" fill="#A3AEB8"/>
+          <circle cx="210" cy="370" r="4" fill="#A3AEB8"/>
+          <circle cx="340" cy="60" r="5" fill="#C69E68"/>
         </svg>
       </div>
       <div class="about-copy reveal">
