@@ -471,8 +471,8 @@
       </div>
       <div class="about-copy reveal">
         <p class="eyebrow">About the founder</p>
-        <h2>Patrick Castafero — 20+ years running IT where downtime isn't an option.</h2>
-        <p>Iron Path Strategy is built on time actually spent holding the seat: 20+ years leading enterprise infrastructure, security, and IT operations inside regulated, high-availability organizations, most recently as infrastructure, security &amp; end-user services lead for a global FDA- and SOX-regulated manufacturer. His background spans healthcare, financial services, higher education, and global manufacturing — always in a hands-on, player-coach capacity.</p>
+        <h2>Patrick Castafero — 15+ years running IT where downtime isn't an option.</h2>
+        <p>Iron Path Strategy is built on time actually spent holding the seat: 15+ years leading enterprise infrastructure, security, and IT operations inside regulated, high-availability organizations, most recently as infrastructure, security &amp; end-user services lead for a global FDA- and SOX-regulated manufacturer. His background spans healthcare, financial services, higher education, and global manufacturing — always in a hands-on, player-coach capacity.</p>
         <p>He's built greenfield data centers, led a headquarters relocation with zero business disruption, re-architected environments around zero-trust principles after a cybersecurity incident, and cut six figures in annual infrastructure spend without loosening security or compliance posture. He served in the United States Navy before starting his IT career.</p>
         <ul class="about-credentials">
           <li>AWS CERTIFIED CLOUD PRACTITIONER</li>
@@ -493,7 +493,7 @@
         <p class="lede">A first conversation is free, and there's no obligation attached to it. Bring the problem as it stands today — we'll tell you plainly whether fractional leadership is the right tool for it.</p>
         <dl class="contact-detail">
           <dt>Email</dt>
-          <dd><a href="mailto:Patrick@castafero.com">Patrick@castafero.com</a></dd>
+          <dd><a href="mailto:hello@ironpathstrategy.com">hello@ironpathstrategy.com</a></dd>
           <dt>Direct</dt>
           <dd><a href="tel:12159835900">215-983-5900</a></dd>
           <dt>Based in</dt>
@@ -501,6 +501,8 @@
         </dl>
       </div>
       <form class="reach reveal" id="reachForm">
+        <input type="hidden" name="_subject" value="New inquiry from ironpathstrategy.com">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <div class="field">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required>
@@ -518,7 +520,7 @@
           <textarea id="message" name="message" required></textarea>
         </div>
         <button type="submit">Send message</button>
-        <p class="form-note">This form isn't yet connected to a mailbox — for now, messages open in your email client. I can wire up real form delivery once the site is hosted.</p>
+        <p class="form-note" id="formNote">Messages sent here go straight to Patrick's inbox.</p>
       </form>
     </div>
   </section>
@@ -556,16 +558,43 @@
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
 
-  // contact form -> mailto fallback (no backend on a static site)
-  document.getElementById('reachForm').addEventListener('submit', function(e){
+  // contact form -> Formspree
+  const reachForm = document.getElementById('reachForm');
+  const formNote = document.getElementById('formNote');
+  const submitBtn = reachForm.querySelector('button[type="submit"]');
+
+  reachForm.addEventListener('submit', function(e){
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const company = document.getElementById('company').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    const subject = encodeURIComponent('Inquiry from ' + name + (company ? ' at ' + company : ''));
-    const body = encodeURIComponent(message + '\n\n— ' + name + (company ? ', ' + company : '') + '\n' + email);
-    window.location.href = 'mailto:hello@ironpathstrategy.com?subject=' + subject + '&body=' + body;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    formNote.textContent = "Messages sent here go straight to Patrick's inbox.";
+
+    fetch('https://formspree.io/f/xaqrybrp', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(reachForm)
+    }).then(response => {
+      if (response.ok) {
+        reachForm.reset();
+        reachForm.style.display = 'none';
+        formNote.textContent = "Message sent — thanks for reaching out. You'll hear back soon.";
+      } else {
+        response.json().then(data => {
+          const errMsg = (data && data.errors && data.errors.length)
+            ? data.errors.map(err => err.message).join(', ')
+            : 'Something went wrong sending that. Please try again or email hello@ironpathstrategy.com directly.';
+          formNote.textContent = errMsg;
+        }).catch(() => {
+          formNote.textContent = 'Something went wrong sending that. Please try again or email hello@ironpathstrategy.com directly.';
+        });
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+      }
+    }).catch(() => {
+      formNote.textContent = 'Something went wrong sending that. Please try again or email hello@ironpathstrategy.com directly.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    });
   });
 </script>
 
